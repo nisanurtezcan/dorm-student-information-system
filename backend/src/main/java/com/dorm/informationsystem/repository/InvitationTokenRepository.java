@@ -1,0 +1,25 @@
+package com.dorm.informationsystem.repository;
+
+import com.dorm.informationsystem.entity.InvitationToken;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+
+public interface InvitationTokenRepository extends JpaRepository<InvitationToken, Long> {
+
+    Optional<InvitationToken> findByTokenHash(String tokenHash);
+
+    @Modifying
+    @Transactional
+    @Query("delete from InvitationToken t where t.user.id = :userId and t.usedAt is null")
+    void deleteUnusedByUserId(@Param("userId") Long userId);
+
+    @Modifying
+    @Transactional
+    @Query("delete from InvitationToken t where t.user.id = :userId")
+    void deleteAllByUserId(@Param("userId") Long userId);
+}

@@ -1,0 +1,12 @@
+# secrets
+secrets.properties
+
+# build output
+target/
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
